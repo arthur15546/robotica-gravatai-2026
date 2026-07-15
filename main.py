@@ -5,12 +5,13 @@ from pybricks.robotics import DriveBase
 from pybricks.iodevices import XboxController
 
 hub = PrimeHub()
-controle = XboxController()
 
-roda_e = Motor(Port.B, Direction.COUNTERCLOCKWISE)
-roda_d = Motor(Port.F)
+roda_d = Motor(Port.B)
+roda_e = Motor(Port.F, Direction.COUNTERCLOCKWISE)
 
-base = DriveBase(roda_e, roda_d, wheel_diameter=87, axle_track=155)
+base = DriveBase(roda_e, roda_d, wheel_diameter=87.20, axle_track=151.29)
 base.use_gyro(True)
 
-roda_d.run(speed= 360)
+base.settings(straight_speed=1000)
+base.arc(500, 720)
+hub.speaker.beep()
